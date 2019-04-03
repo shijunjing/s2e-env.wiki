@@ -1,0 +1,20 @@
+S2E install on ubuntu 18.04:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ lsb_release -a
+      No LSB modules are available.
+      Distributor ID: Ubuntu
+      Description:    Ubuntu 18.04.2 LTS
+      Release:        18.04
+      Codename:       bionic
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ python -m pip --version
+      pip 19.0.3 from /home/jshi19/.local/lib/python2.7/site-packages/pip (python 2.7)
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ pip install . --process-dependency-links
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ python setup.py test
+      running test
+      running egg_info
+      creating s2e_env.egg-info
+      writing requirements to s2e_env.egg-info/requires.txt
+      ... ...
+      ----------------------------------------------------------------------
+      Ran 17 tests in 0.618s
+      OK
