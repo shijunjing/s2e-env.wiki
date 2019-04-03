@@ -24,3 +24,6 @@ S2E install on ubuntu 18.04:
       OK
 
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ s2e init edk2_env
+      ... ...
+      SUCCESS: [s2e_env.utils.repos] Fetched testsuite
+      SUCCESS: [init] Environment created in /home/jshi19/wksp_efi/s2e-env/edk2_env. You may wish to modify your environment's s2e.yaml config file. Source ``/home/jshi19/wksp_efi/s2e-env/edk2_env/s2e_activate`` to activate your environment. Then run ``s2e build`` to build S2E
