@@ -1,6 +1,5 @@
 S2E install on ubuntu 18.04:
 
-      git clone https://github.com/s2e/s2e-env.git
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ lsb_release -a
       No LSB modules are available.
       Distributor ID: Ubuntu
@@ -14,6 +13,58 @@ S2E install on ubuntu 18.04:
      cc (Ubuntu 7.3.0-27ubuntu1~18.04) 7.3.0
      Copyright (C) 2017 Free Software Foundation, Inc.
 
+Install necessary OS dependency tools and libs:
+
+      jshi19@jshi19-desktop:~/wksp_efi/s2e-env-fork$ sudo apt-get install \
+       build-essential \
+       cmake \
+       wget \
+       git \
+       texinfo \
+       flex \
+       bison \
+       python-dev \
+       libdwarf-dev \
+       libelf-dev \
+       libboost-dev \
+       zlib1g-dev \
+       libjemalloc-dev \
+       nasm \
+       pkg-config \
+       libmemcached-dev \
+       libvdeplug-dev \
+       libpq-dev \
+       libc6-dev-i386 \
+       libboost-system-dev \
+       libboost-serialization-dev \
+       libboost-regex-dev \
+       libprotobuf-dev \
+       protobuf-compiler \
+       libbsd-dev \
+       libglib2.0-dev \
+       python-docutils \
+       libguestfs-tools \
+       genisoimage \
+       python-pip \
+       xz-utils \
+       docker.io \
+       p7zip-full \
+       pxz \
+       fuse \
+       libhivex-bin \
+       jigdo-file
+
+The following commands ask apt-get to install build dependencies for qemu:
+
+       sudo apt-get build-dep qemu
+
+If you are going to be analyzing Windows binaries, you will also need to install mingw to compile the guest tools:
+
+       sudo apt-get install mingw-w64
+
+Now, begin to clone and build it:
+
+      git clone https://github.com/s2e/s2e-env.git
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ set http_proxy=http://******@child-prc.intel.com:***
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ set https_proxy=http://******@child-prc.intel.com:***
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ python -m pip --version
@@ -98,50 +149,3 @@ s2e build need build old qemu, and the "capstone" submoudle in the old version q
       ERROR: [image_build] KVM interface not found - check that /dev/kvm exists. Alternatively, you can disable KVM (-n option) or download pre-built images (-d option)
 
 Oh, my! S2E image build need KVM and cannot finish in the VM without KVM.
-
-      jshi19@jshi19-desktop:~/wksp_efi/s2e-env-fork$ sudo apt-get install \
-       build-essential \
-       cmake \
-       wget \
-       git \
-       texinfo \
-       flex \
-       bison \
-       python-dev \
-       libdwarf-dev \
-       libelf-dev \
-       libboost-dev \
-       zlib1g-dev \
-       libjemalloc-dev \
-       nasm \
-       pkg-config \
-       libmemcached-dev \
-       libvdeplug-dev \
-       libpq-dev \
-       libc6-dev-i386 \
-       libboost-system-dev \
-       libboost-serialization-dev \
-       libboost-regex-dev \
-       libprotobuf-dev \
-       protobuf-compiler \
-       libbsd-dev \
-       libglib2.0-dev \
-       python-docutils \
-       libguestfs-tools \
-       genisoimage \
-       python-pip \
-       xz-utils \
-       docker.io \
-       p7zip-full \
-       pxz \
-       fuse \
-       libhivex-bin \
-       jigdo-file
-
-The following commands ask apt-get to install build dependencies for qemu:
-
-       sudo apt-get build-dep qemu
-
-If you are going to be analyzing Windows binaries, you will also need to install mingw to compile the guest tools:
-
-       sudo apt-get install mingw-w64
