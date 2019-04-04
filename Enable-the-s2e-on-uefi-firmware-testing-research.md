@@ -81,4 +81,41 @@ s2e build need build old qemu, and the "capstone" submoudle in the old version q
 
 Oh, my! S2E image build need KVM and cannot finish in the VM without KVM.
 
-      jshi19@jshi19-desktop:~/wksp_efi/s2e-env-fork$ sudo apt-get install libdwarf-dev  libelf-dev  libboost-dev  zlib1g-dev  libjemalloc-dev  nasm  pkg-config  libmemcached-dev  libvdeplug-dev  libpq-dev  libc6-dev-i386  libboost-system-dev  libboost-serialization-dev  libboost-regex-dev  libprotobuf-dev  protobuf-compiler  libbsd-dev  libglib2.0-dev  python-docutils
+      jshi19@jshi19-desktop:~/wksp_efi/s2e-env-fork$ sudo apt-get install \
+       build-essential \
+       cmake \
+       wget \
+       git \
+       texinfo \
+       flex \
+       bison \
+       python-dev \
+       libdwarf-dev \
+       libelf-dev \
+       libboost-dev \
+       zlib1g-dev \
+       libjemalloc-dev \
+       nasm \
+       pkg-config \
+       libmemcached-dev \
+       libvdeplug-dev \
+       libpq-dev \
+       libc6-dev-i386 \
+       libboost-system-dev \
+       libboost-serialization-dev \
+       libboost-regex-dev \
+       libprotobuf-dev \
+       protobuf-compiler \
+       libbsd-dev \
+       libglib2.0-dev \
+       python-docutils \
+       libguestfs-tools \
+       genisoimage \
+       python-pip \
+       xz-utils \
+       docker.io \
+       p7zip-full \
+       pxz \
+       fuse \
+       libhivex-bin \
+       jigdo-file
