@@ -7,6 +7,12 @@ S2E install on ubuntu 18.04:
       Description:    Ubuntu 18.04.2 LTS
       Release:        18.04
       Codename:       bionic
+     jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ cc --version
+     cc (Ubuntu 7.3.0-27ubuntu1~18.04) 7.3.0
+     Copyright (C) 2017 Free Software Foundation, Inc.
+     jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ gcc --version
+     cc (Ubuntu 7.3.0-27ubuntu1~18.04) 7.3.0
+     Copyright (C) 2017 Free Software Foundation, Inc.
 
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ set http_proxy=http://******@child-prc.intel.com:***
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ set https_proxy=http://******@child-prc.intel.com:***
