@@ -67,3 +67,16 @@ s2e build need build old qemu, and the "capstone" submoudle in the old version q
        * windows-8.1ent-x86_64 - Windows 8.1 Enterprise x86_64
        * windows-xpsp3pro-i386 - Windows XP Professional SP3 i386
       Run ``s2e image_build <name>`` to build an image. Note that you must run ``s2e build`` **before** building an image
+
+      [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e image_build linux
+      /home/jshi19/.local/lib/python2.7/site-packages/s2e_env/__init__.py:39: YAMLLoadWarning: calling yaml.load() without Loader=... is deprecated, as the default Loader is unsafe. Please read https://msg.pyyaml.org/load for full details.
+        return yaml.load(f)
+      /home/jshi19/.local/lib/python2.7/site-packages/s2e_env/command.py:230: YAMLLoadWarning: calling yaml.load() without Loader=... is deprecated, as the default Loader is unsafe. Please read https://msg.pyyaml.org/load for full details.
+        self._config = yaml.load(f)
+      INFO: [image_build] The following images will be built:
+      INFO: [image_build]  * debian-9.2.1-i386
+      INFO: [image_build]  * debian-9.2.1-x86_64
+      INFO: [image_build]  * cgc_debian-9.2.1-i386
+      ERROR: [image_build] KVM interface not found - check that /dev/kvm exists. Alternatively, you can disable KVM (-n option) or download pre-built images (-d option)
+
+Oh, my! S2E image build need KVM and cannot finish in the VM without KVM.
