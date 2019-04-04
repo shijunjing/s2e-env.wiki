@@ -24,6 +24,14 @@ S2E install on ubuntu 18.04:
       Ran 17 tests in 0.618s
       OK
 
+Ensure the /home/jshi19/.local/bin is in the PATH env variable, if not, please add it.
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ env
+      ... ...
+      PATH=/home/jshi19/.local/bin:/home/jshi19/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+
+Then create a new S2E environment 
+
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ s2e init edk2_env
       ... ...
       SUCCESS: [s2e_env.utils.repos] Fetched testsuite
