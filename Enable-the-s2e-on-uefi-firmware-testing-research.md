@@ -131,3 +131,11 @@ Oh, my! S2E image build need KVM and cannot finish in the VM without KVM.
        fuse \
        libhivex-bin \
        jigdo-file
+
+The following commands ask apt-get to install build dependencies for qemu:
+
+       sudo apt-get build-dep qemu
+
+If you are going to be analyzing Windows binaries, you will also need to install mingw to compile the guest tools:
+
+       sudo apt-get install mingw-w64
