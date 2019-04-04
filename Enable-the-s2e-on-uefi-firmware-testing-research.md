@@ -48,3 +48,22 @@ s2e build need build old qemu, and the "capstone" submoudle in the old version q
       cp /home/jshi19/wksp_efi/s2e-env/edk2_env/build/s2e/llvm-release/lib/LLVMgold.so /home/jshi19/wksp_efi/s2e-env/edk2_env/install/lib
       make: Leaving directory '/home/jshi19/wksp_efi/s2e-env/edk2_env/build/s2e'
       SUCCESS: [build] S2E built
+
+      [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e image_build
+      /home/jshi19/.local/lib/python2.7/site-packages/s2e_env/__init__.py:39: YAMLLoadWarning: calling yaml.load() without Loader=... is deprecated, as the default Loader is unsafe. Please read https://msg.pyyaml.org/load for full details.
+        return yaml.load(f)
+      /home/jshi19/.local/lib/python2.7/site-packages/s2e_env/command.py:230: YAMLLoadWarning: calling yaml.load() without Loader=... is deprecated, as the default Loader is unsafe. Please read https://msg.pyyaml.org/load for full details.
+        self._config = yaml.load(f)
+      Available images:
+       * all - Build all images
+       * linux - Build all Linux images
+       * windows - Build all Windows images
+       * cgc_debian-9.2.1-i386 - Debian i386 image with CGC kernel and user-space packages
+       * debian-9.2.1-i386 - Debian i386 image
+       * debian-9.2.1-x86_64 - Debian x86_64 image
+       * windows-10ent1703-x86_64 - Windows 10 Enterprise 1703 x86_64
+       * windows-7sp1ent-x86_64 - Windows 7 Enterprise SP1 x86_64
+       * windows-7sp1pro-i386 - Windows 7 Professional SP1 i386
+       * windows-8.1ent-x86_64 - Windows 8.1 Enterprise x86_64
+       * windows-xpsp3pro-i386 - Windows XP Professional SP3 i386
+      Run ``s2e image_build <name>`` to build an image. Note that you must run ``s2e build`` **before** building an image
