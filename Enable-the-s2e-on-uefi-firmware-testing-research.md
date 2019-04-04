@@ -80,3 +80,5 @@ s2e build need build old qemu, and the "capstone" submoudle in the old version q
       ERROR: [image_build] KVM interface not found - check that /dev/kvm exists. Alternatively, you can disable KVM (-n option) or download pre-built images (-d option)
 
 Oh, my! S2E image build need KVM and cannot finish in the VM without KVM.
+
+      jshi19@jshi19-desktop:~/wksp_efi/s2e-env-fork$ sudo apt-get install libdwarf-dev  libelf-dev  libboost-dev  zlib1g-dev  libjemalloc-dev  nasm  pkg-config  libmemcached-dev  libvdeplug-dev  libpq-dev  libc6-dev-i386  libboost-system-dev  libboost-serialization-dev  libboost-regex-dev  libprotobuf-dev  protobuf-compiler  libbsd-dev  libglib2.0-dev  python-docutils
