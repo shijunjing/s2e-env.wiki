@@ -1,5 +1,6 @@
 S2E install on ubuntu 18.04:
 
+      git clone https://github.com/s2e/s2e-env.git
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ lsb_release -a
       No LSB modules are available.
       Distributor ID: Ubuntu
