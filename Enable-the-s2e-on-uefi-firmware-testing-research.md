@@ -29,6 +29,8 @@ Ensure the /home/jshi19/.local/bin is in the PATH env variable, if not, please a
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ env
       ... ...
       PATH=/home/jshi19/.local/bin:/home/jshi19/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ whereis s2e
+      s2e: /home/jshi19/.local/bin/s2e
 
 Then create a new S2E environment 
 
