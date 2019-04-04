@@ -36,7 +36,7 @@ s2e build need build old qemu, and the "capstone" submoudle in the old version q
 
       [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ git config --global url.https://github.com/qemu/.insteadOf git://git.qemu.org/
       [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e build
-      ... ... (build need more than 1 hour, LLVM/Clang, Qemu, Z3, S2E, etc.)
+      ... ... (build need more than 1 hour, LLVM/Clang, Qemu, KLEE, Z3, S2E, etc.)
       Install the project...
       -- Install configuration: ""
       -- Up-to-date: /home/jshi19/wksp_efi/s2e-env/edk2_env/install/bin/guest-tools64/include/s2e/s2e.h
