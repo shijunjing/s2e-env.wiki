@@ -200,3 +200,9 @@ Set CLANG38 toolchain path to s2e clang and build edk2 ovmf firmware:
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ source edksetup.sh
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ make -C BaseTools/ clean
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ make -C BaseTools/
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32X64.dsc -t CLANG38 -a IA32 -a X64 -b NOOPT
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ build -p OvmfPkg/OvmfPkgIa32.dsc -t CLANG38 -a IA32 -b NOOPT
+
+Boot the edk2 ovmf firmware on s2e qemu:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ sudo ~/wksp_efi/s2e-env/edk2_env/install/bin/qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2/Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none -net none
