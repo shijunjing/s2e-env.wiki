@@ -72,11 +72,21 @@ Now, begin to clone and build it:
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ set https_proxy=http://******@child-prc.intel.com:***
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ python -m pip --version
       pip 19.0.3 from /home/jshi19/.local/lib/python2.7/site-packages/pip (python 2.7)
+      jshi19@jshi19-desktop:~/wksp_efi/s2e-env$ python -m pip --version
+      pip 19.0.3 from /usr/local/lib/python2.7/dist-packages/pip (python 2.7)
 
 Uninstall the previous installed s2e_env firstly, then install the latest one:
 
-      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ python -m pip uninstall s2e_env
-      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ sudo python -m pip install . --process-dependency-links
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ pip uninstall s2e_env
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ pip install .
+
+If you meet below pip install error, add the "--user" option:
+
+      The directory '/home/jshi19/.cache/pip/http' or its parent directory is not owned by the current user and the cache has been disabled. Please check the permissions and owner of that directory. If executing pip with sudo, you may want sudo's -H flag.
+      jshi19@jshi19-desktop:~/wksp_efi/s2e-env$ pip install --user .
+
+Then, run the setup test:
+
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ python setup.py test
       running test
       running egg_info
