@@ -1,3 +1,6 @@
+Useful info to understand S2E design: the https://github.com/S2E/docs/blob/master/src/DesignAndImplementation/KvmInterface.rst
+
+
 S2E install on ubuntu 18.04:
 
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ lsb_release -a
