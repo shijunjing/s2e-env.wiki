@@ -187,3 +187,16 @@ Use the s2e built clang 3.9.1 and qemu 3.0.0 to build edk2 and run OVMF platform
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/install/bin$ ./qemu-system-x86_64 --version
       QEMU emulator version 3.0.0 (-dirty)
       Copyright (c) 2003-2017 Fabrice Bellard and the QEMU Project developers
+
+Set CLANG38 toolchain path to s2e clang and build edk2 ovmf firmware:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ export CLANG38_BIN=~/wksp_efi/s2e-env/edk2_env/install/bin/
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ export WORKSPACE=$(pwd)
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ export EDK_TOOLS_PATH=$(pwd)/BaseTools
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ export CONF_PATH=$(pwd)/Conf
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ rm Conf/tools_def.txt
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ rm Conf/build_rule.txt
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ rm Conf/target.txt
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ source edksetup.sh
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ make -C BaseTools/ clean
+      jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ make -C BaseTools/
