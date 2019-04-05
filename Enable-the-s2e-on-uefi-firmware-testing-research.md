@@ -152,7 +152,7 @@ s2e build need build old qemu, and the "capstone" submoudle in the old version q
       INFO: [image_build]  * cgc_debian-9.2.1-i386
       ERROR: [image_build] KVM interface not found - check that /dev/kvm exists. Alternatively, you can disable KVM (-n option) or download pre-built images (-d option)
 
-Tried "s2e image_build linux -n" later on and found the S2E linux build need long time and still can fails in the middle. So just download the pre-built image:
+Tried "s2e image_build linux -n" later on and found the S2E linux build need long time and still can fails in the middle 👎. So just download the pre-built image:
 
      [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e image_build linux -d --gui
 
