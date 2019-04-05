@@ -152,4 +152,27 @@ s2e build need build old qemu, and the "capstone" submoudle in the old version q
       INFO: [image_build]  * cgc_debian-9.2.1-i386
       ERROR: [image_build] KVM interface not found - check that /dev/kvm exists. Alternatively, you can disable KVM (-n option) or download pre-built images (-d option)
 
-Oh, my! S2E image build need KVM and cannot finish in the VM without KVM.
+Tried "s2e image_build linux -n" later on and found the S2E linux build need long time and still can fails in the middle. So just download the pre-built image:
+
+     [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e image_build linux -d --gui
+
+Then follow the PoV Tutorials: https://github.com/S2E/docs/blob/master/src/Tutorials/PoV/index.rst :
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ cd build/s2e/guest-tools32
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/build/s2e/guest-tools32$ make
+      [  0%] Built target s2ebios
+      [  8%] Built target quicksort
+      [ 17%] Built target maze
+      [ 26%] Built target vulnerabilities
+      [ 39%] Built target s2ecmd
+      [ 47%] Built target s2eget
+      [ 56%] Built target s2eput
+      [ 69%] Built target models_test
+      [ 78%] Built target cgccmd
+      [100%] Built target s2e
+
+     [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e new_project -i debian-9.2.1-i386 -n vuln-lin32-32 --enable-pov-generation build/s2e/guest-tools32/common/demos/vulnerabilities @@
+     [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ cd /home/jshi19/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32
+     [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ ./launch-s2e.sh
+
+*20190405
