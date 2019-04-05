@@ -176,3 +176,14 @@ Then follow the PoV Tutorials: https://github.com/S2E/docs/blob/master/src/Tutor
      [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ ./launch-s2e.sh
 
 *20190405
+
+Use the s2e built clang 3.9.1 and qemu 3.0.0 to build edk2 and run OVMF platform. Check the s2e clang and qemu version:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/install/bin$ ./clang --version
+      clang version 3.9.1 (tags/RELEASE_391/final)
+      Target: x86_64-unknown-linux-gnu
+      Thread model: posix
+      InstalledDir: /home/jshi19/wksp_efi/s2e-env/edk2_env/install/bin/.
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/install/bin$ ./qemu-system-x86_64 --version
+      QEMU emulator version 3.0.0 (-dirty)
+      Copyright (c) 2003-2017 Fabrice Bellard and the QEMU Project developers
