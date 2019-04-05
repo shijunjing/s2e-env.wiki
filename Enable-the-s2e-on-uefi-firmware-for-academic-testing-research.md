@@ -190,6 +190,7 @@ Use the s2e built clang 3.9.1 and qemu 3.0.0 to build edk2 and run OVMF platform
 
 Set CLANG38 toolchain path to s2e clang and build edk2 ovmf firmware:
 
+      git clone https://github.com/tianocore/edk2.git
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ export CLANG38_BIN=~/wksp_efi/s2e-env/edk2_env/install/bin/
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ export WORKSPACE=$(pwd)
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ export EDK_TOOLS_PATH=$(pwd)/BaseTools
