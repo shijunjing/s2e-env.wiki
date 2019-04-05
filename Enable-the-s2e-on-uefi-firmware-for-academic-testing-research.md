@@ -73,6 +73,9 @@ Now, begin to clone and build it:
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ python -m pip --version
       pip 19.0.3 from /home/jshi19/.local/lib/python2.7/site-packages/pip (python 2.7)
 
+Uninstall the previous installed s2e_env firstly, then install the latest one:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ python -m pip uninstall s2e_env
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ sudo python -m pip install . --process-dependency-links
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ python setup.py test
       running test
