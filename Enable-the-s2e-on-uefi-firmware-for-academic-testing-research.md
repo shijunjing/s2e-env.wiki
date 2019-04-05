@@ -168,7 +168,29 @@ s2e build need build old qemu, and the "capstone" submoudle in the old version q
       INFO: [image_build]  * cgc_debian-9.2.1-i386
       ERROR: [image_build] KVM interface not found - check that /dev/kvm exists. Alternatively, you can disable KVM (-n option) or download pre-built images (-d option)
 
-Tried "s2e image_build linux -n" later on and found the S2E linux build need long time and still can fails in the middle 👎. So just download the pre-built image:
+Tried "s2e image_build linux -n" later on and found the S2E linux build need long time and still can fails in the middle 👎. Tried to build in the KVM available NUC machine, it still fails because the docker is not correctly configured:
+
+      [S2E:edk2] jshi19@jshi19-desktop:~/wksp_efi/s2e-env/edk2$ s2e image_build debian-9.2.1-i386 --gui
+      INFO: [image_build] The following images will be built:
+      INFO: [image_build]  * debian-9.2.1-i386
+      INFO: [image_build] Kernel repository already exists in /home/jshi19/wksp_efi/s2e-env/edk2/source/s2e-linux-kernel
+      make: Entering directory '/home/jshi19/wksp_efi/s2e-env/edk2/images'
+      mkdir -p /home/jshi19/wksp_efi/s2e-env/edk2/images/.tmp-output
+      [2019年 04月 05日 星期五 22:13:01 CST] [/home/jshi19/wksp_efi/s2e-env/edk2/images/.stamps/linux-build-i386] Building docker image...
+      mkdir -p /home/jshi19/wksp_efi/s2e-env/edk2/images/.stamps
+      cd /home/jshi19/wksp_efi/s2e-env/edk2/source/guest-images//Linux/docker && docker build -t linux-build-i386 -f Dockerfile.i386 .
+      ERRO[0000] failed to dial gRPC: cannot connect to the Docker daemon. Is 'docker daemon' running on this host?: dial unix /var/run/docker.sock: connect: no such file or directory
+      Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?
+      /home/jshi19/wksp_efi/s2e-env/edk2/source/guest-images//Makefile.linux:156: recipe for target '/home/jshi19/wksp_efi/s2e-env/edk2/images/.stamps/linux-build-i386' failed
+      make: *** [/home/jshi19/wksp_efi/s2e-env/edk2/images/.stamps/linux-build-i386] Error 1
+      make: Leaving directory '/home/jshi19/wksp_efi/s2e-env/edk2/images'
+      ERROR: [image_build]
+        RAN: /usr/bin/make --directory=/home/jshi19/wksp_efi/s2e-env/edk2/images --file=/home/jshi19/wksp_efi/s2e-env/edk2/source/guest-images/Makefile -j 2 debian-9.2.1-i386
+        STDOUT:
+        STDERR:
+
+
+So just download the pre-built image:
 
      [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e image_build linux -d --gui
 
