@@ -340,4 +340,4 @@ Kill the qemu process to close the project:
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ kill 2880
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ kill 2881
 
-Next task will be configure the libs2e to support qemu serial input and output through stdio: -serial mon:stdio
+Next task will be to configure the libs2e to support qemu serial input and output through stdio: -serial mon:stdio
