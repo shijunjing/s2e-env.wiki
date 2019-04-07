@@ -340,4 +340,27 @@ Kill the qemu process to close the project:
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ kill 2880
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ kill 2881
 
-Next task will be to configure the libs2e to support qemu serial input and output through stdio: -serial mon:stdio
+Next task will be to enable the Qemu graphic GUI console for input and output:
+
+Configure the Windows PuTTY SSH tool to let the remote Linux forward X11, then you can enable the Qemu graphic GUI console for input and output.
+1. Install the Xming in the windows: 
+
+![https://github.com/shijunjing/WikiDoc/blob/master/Xming/About.jpg](https://github.com/shijunjing/WikiDoc/blob/master/Xming/About.jpg) 
+
+2. Configure the PuTTY Connection to let the remote Linux forward X11: 
+
+![https://github.com/shijunjing/WikiDoc/blob/master/Xming/X11_forwarding_PuttyConfig.jpg](https://github.com/shijunjing/WikiDoc/blob/master/Xming/X11_forwarding_PuttyConfig.jpg)
+
+Comment out the GRAPHICS macro in ~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32/launch-s2e.sh
+
+       # Comment this out to enable QEMU GUI
+       #GRAPHICS=-nographic
+
+Run the vuln-lin32-32 project again:
+
+      [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ ./launch-s2e.sh
+
+Then, you can see Qemu graphic console and the Ovmf firmware boot into shell later on. Hurrah! All input and output in the graphic console look work well:
+![https://github.com/shijunjing/WikiDoc/blob/master/S2E/OvmfBootIntoShell.jpg](https://github.com/shijunjing/WikiDoc/blob/master/S2E/OvmfBootIntoShell.jpg)
+And you can enter setup as well:
+![https://github.com/shijunjing/WikiDoc/blob/master/S2E/OvmfBootIntoSetup.jpg](https://github.com/shijunjing/WikiDoc/blob/master/S2E/OvmfBootIntoSetup.jpg)
