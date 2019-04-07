@@ -213,7 +213,7 @@ Then follow the PoV Tutorials: https://github.com/S2E/docs/blob/master/src/Tutor
      [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ cd /home/jshi19/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32
      [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ ./launch-s2e.sh
 
-*20190405
+* 20190405
 
 Use the s2e built clang 3.9.1 and qemu 3.0.0 to build edk2 and run OVMF platform. Check the s2e clang and qemu version:
 
@@ -247,9 +247,9 @@ Boot the edk2 ovmf firmware on s2e qemu:
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ sudo ~/wksp_efi/s2e-env/edk2_env/install/bin/qemu-system-x86_64 -m 5120 -smp 1 -bios ~/wksp_efi/edk2/Build/Ovmf3264/NOOPT_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none -net none
       jshi19@ub2-uefi-b01:~/wksp_efi/edk2$ sudo ~/wksp_efi/s2e-env/edk2_env/install/bin/qemu-system-i386 -m 5120 -smp 1 -bios ~/wksp_efi/edk2/Build/OvmfIa32/NOOPT_CLANG38/FV/OVMF.fd -global e1000.romfile="" -machine q35 -serial mon:stdio -display none -net none
 
-*20190407
+* 20190407
 
-Change the LD_PRELOAD as below in  jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32/launch-s2e.sh
+Change the vuln-lin32-32 project LD_PRELOAD as below in  jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32/launch-s2e.sh
 
       LD_PRELOAD=$LIBS2E $QEMU $DRIVE \
           -k en-us $GRAPHICS -monitor null -m 256M -enable-kvm \
@@ -259,3 +259,71 @@ Change the LD_PRELOAD as below in  jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_e
 Change the phys_dirty_size as below from 17MB to 128MB in ~/wksp_efi/s2e-env/edk2_env/source/s2e/libcpu/src/exec-ram.c function init_ram_size()
 
       length += 17 * 1024 * 1024; --> length += 128 * 1024 * 1024;
+
+Rebuild the S2E 
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ rm build/s2e/stamps/libs2e-release-make
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ rm build/s2e/stamps/libs2e-release-install
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ source s2e_activate
+      [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e update
+      [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e build
+      ... ...
+      SUCCESS: [build] S2E built
+
+Run the vuln-lin32-32 project again:
+
+      [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ ./launch-s2e.sh
+      Starting libs2e...
+      Opening /dev/kvm
+      S2E: output directory = "./s2e-out-8"
+      Revision: 70bce7b6b7d60b8af9fec3e223ea32096e6e2687
+      Config date: Thu Apr  4 15:33:45 CST 2019
+
+      lua: attempting to load models.lua
+      [Z3] Initializing
+      Using module /home/jshi19/wksp_efi/s2e-env/edk2_env/install/share/libs2e/op_helper.bc.i386
+      Current data layout: e-m:e-i64:64-f80:128-n8:16:32:64-S128
+      Current target triple:
+      BEGIN searcher description
+      ... ...
+
+      BEGIN searcher description
+      DFSSearcher
+      END searcher description
+      0 [State 0] Created initial state
+      Adding CPU (addr = 0x558ac37cead0, size = 0x36c60)
+      Initializing periodic timer
+      qemu-system-i386: warning: host doesn't support requested feature: CPUID.40000001H:EAX.kvm-nopiodelay [bit 1]
+      qemu-system-i386: warning: host doesn't support requested feature: CPUID.40000001H:EAX.kvmclock [bit 3]
+      qemu-system-i386: warning: host doesn't support requested feature: CPUID.40000001H:EAX.kvm-asyncpf [bit 4]
+      qemu-system-i386: warning: host doesn't support requested feature: CPUID.40000001H:EAX.kvm-steal-time [bit 5]
+      qemu-system-i386: warning: host doesn't support requested feature: CPUID.40000001H:EAX.kvm-pv-eoi [bit 6]
+      qemu-system-i386: warning: host doesn't support requested feature: CPUID.40000001H:EAX.kvmclock-stable-bit [bit 24]
+      Adding memory block (startAddr = 0xffffffffffffffff, size = 0x4000000, hostAddr = 0x7f468fe00000, isSharedConcrete=0, name=pc.ram)
+      Adding memory block (startAddr = 0xffffffffffffffff, size = 0x400000, hostAddr = 0x7f4699400000, isSharedConcrete=1, name=pc.bios)
+      Adding memory block (startAddr = 0xffffffffffffffff, size = 0x20000, hostAddr = 0x7f4698c00000, isSharedConcrete=1, name=pc.rom)
+      Adding memory block (startAddr = 0xffffffffffffffff, size = 0x1000000, hostAddr = 0x7f468ec00000, isSharedConcrete=1, name=vga.vram)
+      Adding memory block (startAddr = 0xffffffffffffffff, size = 0x10000, hostAddr = 0x7f468ea00000, isSharedConcrete=1, name=vga.rom)
+      Adding memory block (startAddr = 0xffffffffffffffff, size = 0x20000, hostAddr = 0x7f468e600000, isSharedConcrete=1, name=/rom@etc/acpi/tables)
+      Adding memory block (startAddr = 0xffffffffffffffff, size = 0x1000, hostAddr = 0x7f468e400000, isSharedConcrete=1, name=/rom@etc/table-loader)
+      Adding memory block (startAddr = 0xffffffffffffffff, size = 0x1000, hostAddr = 0x7f468e200000, isSharedConcrete=1, name=/rom@etc/acpi/rsdp)
+
+Open another console and cat the serial.txt file and check the ovmf.fd bios has booted into uefi shell:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ cat serial.txt
+      ... ...
+      UEFI Interactive Shell v2.287477C2-69C7-11D2-8E39-00A0C969723B 30F1594
+      EDK IIlProtocolInterface: 752F3136-4E16-4FDC-A22A-E5F46812F4CA 30E4E90
+      UEFI v2.70 (EDK II, 0x00010000)008-7F9B-4F30-87AC-60C9FEF5DA4E 280604C
+      Mapping table
+           BLK0: Alias(s):
+                PciRoot(0x0)/Pci(0x1,0x1)/Ata(0x0)
+           BLK3: Alias(s):
+                PciRoot(0x0)/Pci(0x1,0x1)/Ata(0x0)
+           BLK1: Alias(s):
+                PciRoot(0x0)/Pci(0x1,0x1)/Ata(0x0)/HD(1,MBR,0x33F7EF7F,0x800,0xF3800)
+           BLK2: Alias(s):
+                PciRoot(0x0)/Pci(0x1,0x1)/Ata(0x0)/HD(2,MBR,0x33F7EF7F,0xF4000,0x70B800)
+
+      Press ESC in 1 seconds to skip startup.nsh or any other key to continue.
+      Shell>
