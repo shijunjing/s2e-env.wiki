@@ -377,3 +377,34 @@ If need to kill the S2E process (stuck in deadloop):
 
       jshi19@ub2-uefi-b01:~$ sudo ps -a
       jshi19@ub2-uefi-b01:~$ kill -9 6056
+
+Current problem is the s2e engine cannot do the state switching, and report "error while loading state for instance 0x0 of device 'globalstate'". Need continue to debug.
+
+      ... ...
+      27 [State 0] BaseInstructions: Inserted symbolic data @0xfe4af0c of size 0x8: Lba pc=0xea95a22
+      27 [State 0] Forking state 0 at pc = 0xea958fa at pagedir = 0x0
+          state 0
+          state 1
+      BEGIN searcher description
+      DFSSearcher
+      END searcher description
+      27 [State 0] Forking state 0 at pc = 0xea958fa at pagedir = 0x0
+          state 0
+          state 2
+      KLEE: WARNING: silently concretizing (instruction: helper_outb:   %17 = call i64 @tcg_llvm_trace_port_access(i64 %15, i64 %16, i32 8, i32 1)) (reason: Symbolic I/O port value) expression (Extract w8 0 (Or w32 (And w32 (ZExt w32 (Extract w8 0 (Or w32 (ZExt w32 (Extract w8 0 (Or w32 (And w32 (ZExt w32 (Extract w8 0 (And w32 (Or w32 (ReadLSB w32 0x3 v0_Lba_0)
+                                                                                                                                                        0xe0)
+                                                                                                                                                0xff)))
+                                                                                                               0xff)
+                                                                                                      0xf100000)))
+                                                                      0xe0)))
+                                      0xff)
+                             0xf1a5000)) to value 0xe0
+      27 [State 0] BaseInstructions: Killing state 0
+      27 [State 0] Terminating state early: State was terminated by opcode
+                  message: "program terminated"
+                  status: 0x0
+      27 [State 0] Switching from state 0 to state 1
+      qemu-system-i386: invalid parameter value:
+      qemu-system-i386: error while loading state for instance 0x0 of device 'globalstate'
+      qemu-system-i386: Could not restore device state
+      ./launch-s2e.sh: line 75: 19472 Aborted                 (core dumped) LD_PRELOAD=$LIBS2E $QEMU $DRIVE -k en-us $GRAPHICS -monitor null -m 256M -enable-kvm -serial file:serial.txt -net none -bios ~/wksp_efi/edk2/Build/OvmfIa32/NOOPT_CLANG38/FV/OVMF.fd
