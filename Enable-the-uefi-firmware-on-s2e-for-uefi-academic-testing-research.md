@@ -364,3 +364,11 @@ Then, you can see Qemu graphic console and the Ovmf firmware boot into shell lat
 ![https://github.com/shijunjing/WikiDoc/blob/master/S2E/OvmfBootIntoShell.jpg](https://github.com/shijunjing/WikiDoc/blob/master/S2E/OvmfBootIntoShell.jpg)
 And you can enter setup as well:
 ![https://github.com/shijunjing/WikiDoc/blob/master/S2E/OvmfBootIntoSetup.jpg](https://github.com/shijunjing/WikiDoc/blob/master/S2E/OvmfBootIntoSetup.jpg)
+
+Also tried the -machine q35 option with 1GB memory, it works as well, but the speed is slower than default 440BX machine.
+
+      LD_PRELOAD=$LIBS2E $QEMU $DRIVE \
+          -k en-us $GRAPHICS -monitor null -m 1024M -enable-kvm \
+          -serial file:serial.txt -net none \
+          -machine q35 \
+          -bios ~/wksp_efi/edk2/Build/OvmfIa32/NOOPT_CLANG38/FV/OVMF.fd
