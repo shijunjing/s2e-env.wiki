@@ -372,3 +372,8 @@ Also tried the -machine q35 option with 1GB memory, it works as well, but the sp
           -serial file:serial.txt -net none \
           -machine q35 \
           -bios ~/wksp_efi/edk2/Build/OvmfIa32/NOOPT_CLANG38/FV/OVMF.fd
+
+If need to kill the S2E process (stuck in deadloop):
+
+      jshi19@ub2-uefi-b01:~$ sudo ps -a
+      jshi19@ub2-uefi-b01:~$ kill -9 6056
