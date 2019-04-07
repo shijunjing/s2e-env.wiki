@@ -327,3 +327,17 @@ Open another console and cat the serial.txt file and check the ovmf.fd bios has 
 
       Press ESC in 1 seconds to skip startup.nsh or any other key to continue.
       Shell>
+
+Kill the qemu process to close the project:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ sudo ps -a
+      ... ...
+       2796 tty1     00:00:00 ibus-engine-sim
+       2880 pts/1    00:00:00 launch-s2e.sh
+       2881 pts/1    00:00:23 qemu-system-i38
+       3033 pts/0    00:00:00 sudo
+       3034 pts/0    00:00:00 ps
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ kill 2880
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ kill 2881
+
+Next task will be configure the libs2e to support qemu serial input and output through stdio: -serial mon:stdio
