@@ -467,3 +467,6 @@ In another console, use telnet connect the qemu monitor at 127.0.0.1 1234:
       (qemu) stop
       (qemu)
 
+* 20190411
+
+For the problem that s2e engine cannot do the state switching with edk2 firmware, has asked it in s2e google forum: https://groups.google.com/forum/#!topic/s2e-dev/39s1tQwAd6c
