@@ -429,3 +429,17 @@ Tried the use the -pflash to replace the -bios option. Usage of a flash memory d
       Engine terminated.
 
 Need to check whether the Qemu -savevm and -loadvm functions work with -bios edk2 OVMF firmware. If it works, the "loading state error" might not related to the -pflash and -bios option.
+
+* 20190409
+
+s2e.so seems wrap the stdio and the qemu -monitor stdio cannot work, need to try access the monitor console via Telnet(https://stackoverflow.com/questions/14165158/how-to-switch-to-qemu-monitor-console-when-running-with-curses)
+
+Start QEMU:
+
+      qemu-system-i386 -curses -monitor telnet:127.0.0.1:1234,server,nowait
+
+Then, to access the monitor console, type this in another terminal:
+
+      telnet 127.0.0.1 1234
+
+
