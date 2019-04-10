@@ -442,4 +442,28 @@ Then, to access the monitor console, type this in another terminal:
 
       telnet 127.0.0.1 1234
 
+* 20190410
+
+Tried the "-monitor telnet:127.0.0.1:1234,server,nowait" on s2e and it works. 
+
+Change the -monitor as below:
+
+      LD_PRELOAD=$LIBS2E $QEMU $DRIVE \
+          -k en-us $GRAPHICS -monitor telnet:127.0.0.1:1234,server,nowait -m 64M -enable-kvm \
+          -serial file:serial.txt -net none \
+          -bios ~/wksp_efi/edk2/Build/OvmfIa32/NOOPT_CLANG38/FV/OVMF.fd 
+
+Then lauch the s2e:
+          
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ ./launch-s2e.sh
+
+In another console, use telnet connect the qemu monitor at 127.0.0.1 1234:
+        
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/projects/vuln-lin32-32$ telnet 127.0.0.1 1234
+      Trying 127.0.0.1...
+      Connected to 127.0.0.1.
+      Escape character is '^]'.
+      QEMU 3.0.0 monitor - type 'help' for more information
+      (qemu) stop
+      (qemu)
 
