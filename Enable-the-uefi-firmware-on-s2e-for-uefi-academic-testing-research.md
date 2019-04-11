@@ -112,10 +112,6 @@ Then create a new S2E environment
       SUCCESS: [s2e_env.utils.repos] Fetched testsuite
       SUCCESS: [init] Environment created in /home/jshi19/wksp_efi/s2e-env/edk2_env. You may wish to modify your environment's s2e.yaml config file. Source ``/home/jshi19/wksp_efi/s2e-env/edk2_env/s2e_activate`` to activate your environment. Then run ``s2e build`` to build S2E
 
-Sometimes after edk2_env init, the s2e_activate is missing in the edk2_env folder. If this case, can copy a s2e_activate from other machine. But need check the env variable S2EDIR is correct according to your current build path:
-
-       S2EDIR="/home/jshi19/wksp_efi/s2e-env-fork/edk2_env"
-
 Then set environment variables: 
 
       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ source s2e_activate
