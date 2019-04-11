@@ -544,10 +544,6 @@ Tried create the quicksort project, and it has the same problem that s2e engine 
 
 2. Then remove the "-loadvm ready $*" in home\jshi19\wksp_efi\s2e-env\edk2\projects\quicksort\launch-s2e.sh:
 
-      # LD_PRELOAD=$LIBS2E $QEMU $DRIVE \
-          # -k en-us $GRAPHICS -monitor null -m 256M -enable-kvm \
-          # -serial file:serial.txt -net none -net nic,model=e1000  \
-          # -loadvm ready $*
       LD_PRELOAD=$LIBS2E $QEMU $DRIVE \
           -k en-us $GRAPHICS -monitor null -m 256M -enable-kvm \
           -serial file:serial.txt -net none -net nic,model=e1000
