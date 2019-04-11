@@ -470,3 +470,36 @@ In another console, use telnet connect the qemu monitor at 127.0.0.1 1234:
 * 20190411
 
 For the problem that s2e engine cannot do the state switching with edk2 firmware, has asked it in s2e google forum: https://groups.google.com/forum/#!topic/s2e-dev/39s1tQwAd6c
+
+Update and rebuild s2e will meet the clang-3.9 "-lelf" linker library failure:
+
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ git pull origin master
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env$ cd edk2_env/
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e update
+      jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e build
+      ... ...
+      [ 96%] Linking C shared library s2e.so
+      /usr/bin/ld: skipping incompatible //usr/lib/x86_64-linux-gnu/libelf.so when searching for -lelf
+      /usr/bin/ld: skipping incompatible //usr/lib/x86_64-linux-gnu/libelf.a when searching for -lelf
+      /usr/bin/ld: cannot find -lelf
+      clang-3.9: error: linker command failed with exit code 1 (use -v to see invocation)
+      linux/s2e.so/CMakeFiles/s2e.dir/build.make:276: recipe for target 'linux/s2e.so/s2e.so' failed
+      make[3]: *** [linux/s2e.so/s2e.so] Error 1
+      make[3]: Leaving directory '/home/jshi19/wksp_efi/s2e-env/edk2_env/build/s2e/guest-tools32'
+      CMakeFiles/Makefile2:581: recipe for target 'linux/s2e.so/CMakeFiles/s2e.dir/all' failed
+      make[2]: *** [linux/s2e.so/CMakeFiles/s2e.dir/all] Error 2
+      make[2]: *** Waiting for unfinished jobs....
+      [100%] Linking CXX executable s2ecmd
+      make[3]: Leaving directory '/home/jshi19/wksp_efi/s2e-env/edk2_env/build/s2e/guest-tools32'
+      [100%] Built target s2ecmd
+      make[2]: Leaving directory '/home/jshi19/wksp_efi/s2e-env/edk2_env/build/s2e/guest-tools32'
+      Makefile:129: recipe for target 'all' failed
+      make[1]: *** [all] Error 2
+      make[1]: Leaving directory '/home/jshi19/wksp_efi/s2e-env/edk2_env/build/s2e/guest-tools32'
+      /home/jshi19/wksp_efi/s2e-env/edk2_env/source/s2e/Makefile:766: recipe for target 'stamps/guest-tools32-install' fa
+      make: *** [stamps/guest-tools32-install] Error 2
+      make: Leaving directory '/home/jshi19/wksp_efi/s2e-env/edk2_env/build/s2e'
+      ERROR: [build]
+        RAN: /usr/bin/make --directory=/home/jshi19/wksp_efi/s2e-env/edk2_env/build/s2e --file=/home/jshi19/wksp_efi/s2e-dk2_env/source/s2e/Makefile install
+        STDOUT:
+        STDERR:
