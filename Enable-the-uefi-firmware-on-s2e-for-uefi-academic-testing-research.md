@@ -533,3 +533,31 @@ Below is how I debug above issue and figure out a workaroud:
         [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env/build/s2e/guest-tools32/linux/s2e.so$ cd -
         [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e build
         SUCCESS: [build] S2E built
+
+The "-lelf" linker library failure seems not happen if total regenerate the new environment and clean build in latest s2e.
+
+Tried create the quicksort project, and it has the same problem that s2e engine cannot do the state switching and report "loading state error" if completely booting OS and not use presaved OS snapshot:
+
+1. create quicksort project:
+
+        [S2E:edk2] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2$ s2e new_project -i debian-9.2.1-i386 -n quicksort --enable-pov-generation  build/s2e/guest-tools32/common/demos/quicksort @@
+
+2. Then remove the "-loadvm ready $*" in home\jshi19\wksp_efi\s2e-env\edk2\projects\quicksort\launch-s2e.sh:
+
+      # LD_PRELOAD=$LIBS2E $QEMU $DRIVE \
+          # -k en-us $GRAPHICS -monitor null -m 256M -enable-kvm \
+          # -serial file:serial.txt -net none -net nic,model=e1000  \
+          # -loadvm ready $*
+      LD_PRELOAD=$LIBS2E $QEMU $DRIVE \
+          -k en-us $GRAPHICS -monitor null -m 256M -enable-kvm \
+          -serial file:serial.txt -net none -net nic,model=e1000
+
+3. Run the launch-s2e.sh and after a while the qemu report state switching error:
+
+        58 [State 0] Switching from state 0 to state 1
+        qemu-system-i386: invalid parameter value:
+        qemu-system-i386: error while loading state for instance 0x0 of device 'globalstate'
+        qemu-system-i386: Could not restore device state
+        ./launch-s2e.sh: line 77: 23877 Aborted                 (core dumped) LD_PRELOAD=$LIBS2E $QEMU $DRIVE -k en-us $GRAPHICS -monitor null -m 256M -enable-kvm -serial file:serial.txt -net none -net nic,model=e1000
+
+
