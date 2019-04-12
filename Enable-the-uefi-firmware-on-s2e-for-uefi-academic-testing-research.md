@@ -599,3 +599,95 @@ OK, below are the simple summary on how to run edk2 OVMF platform on s2e and do 
 5. Create the quicksort project:
 
        jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2$ s2e new_project -i debian-9.2.1-i386 -n quicksort --enable-pov-generation build/s2e/guest-tools32/common/demos/quicksort @@
+
+6. Add the s2e-env\edk2\source\s2e\guest\common\include\s2e\s2e.h and s2e-env\edk2\source\s2e\guest\common\include\s2e\\opcodes.h to edk2 MdePkg/Include
+
+        MdePkg/Include/opcodes.h
+        MdePkg/Include/s2e.h
+
+7. Add the s2e_make_symbolic() and s2e_kill_state() in your interested edk2 module. Below is a example:
+
+        diff --git a/MdeModulePkg/Bus/Ata/AtaBusDxe/AtaBus.c b/MdeModulePkg/Bus/Ata/AtaBusDxe/AtaBus.c
+        @@ -11,7 +11,7 @@
+         **/
+
+         #include "AtaBus.h"
+        -
+        +#include "s2e.h"
+         //
+         // ATA Bus Driver Binding Protocol Instance
+         //
+        @@ -1033,6 +1033,8 @@ BlockIoReadWrite (
+           UINTN                             NumberOfBlocks;
+           UINTN                             IoAlign;
+
+        +  s2e_make_symbolic(&Lba, sizeof(EFI_LBA), "Lba");
+        +
+           if (IsBlockIo2) {
+            Media     = ((EFI_BLOCK_IO2_PROTOCOL *) This)->Media;
+            AtaDevice = ATA_DEVICE_FROM_BLOCK_IO2 (This);
+        @@ -1083,7 +1085,7 @@ BlockIoReadWrite (
+           Status = AccessAtaDevice (AtaDevice, Buffer, Lba, NumberOfBlocks, IsWrite, Token);
+
+           gBS->RestoreTPL (OldTpl);
+        -
+        +  s2e_kill_state(0, "program terminated");
+           return Status;
+         }
+
+8. Build the edk2 OVMF:
+
+        build -p OvmfPkg/OvmfPkgIa32.dsc -t CLANG38 -a IA32 -b NOOPT -DDEBUG_ON_SERIAL_PORT
+
+9. Change the ~/wksp_efi/s2e-env/edk2/projects/quicksort/launch-s2e.sh, comment out the GRAPHICS and update LD_PRELOAD as below:
+
+          #GRAPHICS=-nographic
+
+          #LD_PRELOAD=$LIBS2E $QEMU $DRIVE \
+              # -k en-us $GRAPHICS -monitor null -m 256M -enable-kvm \
+              # -serial file:serial.txt -net none -net nic,model=e1000  \
+              # -loadvm ready $*
+          LD_PRELOAD=$LIBS2E $QEMU $DRIVE \
+              -k en-us $GRAPHICS -monitor telnet:127.0.0.1:1234,server,nowait -m 256M -enable-kvm \
+              -serial file:serial.txt -net none -net none \
+              -bios ~/wksp_efi/edk2/Build/OvmfIa32/NOOPT_CLANG38/FV/OVMF.fd
+
+10. Run the launch-s2e.sh and use telnet connect the qemu monitor:
+
+         jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2/projects/quicksort$ ./launch-s2e.sh
+         jshi19@ub2-uefi-b01:~$ telnet 127.0.0.1 1234
+
+After a while, you should see the OVMF AtaBusDxe module begin to do the symbolic execution on s2e:
+
+
+Check the s2e last run debug.txt to see state switch:
+
+        jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2/projects/quicksort/s2e-last$ cat debug.txt
+        ... ...
+        29 [State 48] Switching from state 48 to state 50
+        29 [State 50] BaseInstructions: Inserted symbolic data @0xfe4b03c of size 0x8: Lba pc=0xea95ee2
+        30 [State 50] Forking state 50 at pc = 0xea95cd3 at pagedir = 0x0
+            state 50
+            state 51
+        30 [State 50] Forking state 50 at pc = 0xea95cd3 at pagedir = 0x0
+            state 50
+            state 52
+        30 [State 50] BaseInstructions: Killing state 50
+        30 [State 50] Terminating state early: State was terminated by opcode
+                    message: "program terminated"
+                    status: 0x0
+        30 [State 50] Switching from state 50 to state 52
+        30 [State 52] BaseInstructions: Inserted symbolic data @0xfe4b5cc of size 0x8: Lba pc=0xea95ee2
+        31 [State 52] Forking state 52 at pc = 0xea95cd3 at pagedir = 0x0
+            state 52
+            state 53
+        31 [State 52] Forking state 52 at pc = 0xea95cd3 at pagedir = 0x0
+            state 52
+            state 54
+        31 [State 52] BaseInstructions: Killing state 52
+        31 [State 52] Terminating state early: State was terminated by opcode
+                    message: "program terminated"
+                    status: 0x0
+        31 [State 52] Switching from state 52 to state 54
+        Terminating node id 0 (instance slot 0)
+        Engine terminated.
