@@ -575,7 +575,7 @@ I figure out a work around which is to add the "globalstate" device in the s2e k
       -static const char *s_blacklist[] = {"cpu", "block", "ram", NULL};
       +static const char *s_blacklist[] = {"cpu", "block", "ram", "globalstate", NULL};
 
-### Now, the s2e symbolic execution can works with complete Uefi and OS boot!
+### Now, the s2e symbolic execution can works with complete Uefi boot!
 
 OK, below are the simple summary on how to run edk2 OVMF platform on s2e and do the symbolic execution:
 1. Clone and build the s2e. See more detail steps above.
