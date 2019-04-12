@@ -593,3 +593,9 @@ OK, below are the simple summary on how to run edk2 OVMF platform on s2e and do 
         +static const char *s_blacklist[] = {"cpu", "block", "ram", "globalstate", NULL};
 
 4. Rebuild s2e:
+
+       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2$ s2e build -r qemu libs2e libcoroutine
+
+5. Create the quicksort project:
+
+       jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2$ s2e new_project -i debian-9.2.1-i386 -n quicksort --enable-pov-generation build/s2e/guest-tools32/common/demos/quicksort @@
