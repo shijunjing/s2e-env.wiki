@@ -55,7 +55,9 @@ Install necessary OS dependency tools and libs:
        pxz \
        fuse \
        libhivex-bin \
-       jigdo-file
+       jigdo-file \
+       libelf1 \
+       libelf-dev
 
 The following commands ask apt-get to install build dependencies for qemu:
 
@@ -534,7 +536,7 @@ Below is how I debug above issue and figure out a workaroud:
         [S2E:edk2_env] jshi19@ub2-uefi-b01:~/wksp_efi/s2e-env/edk2_env$ s2e build
         SUCCESS: [build] S2E built
 
-The "-lelf" linker library failure seems not happen if total regenerate the new environment and clean build in latest s2e.
+The "-lelf" linker library (which actually because libelf-dev and libelfin-dev are not installed) failure seems not happen if total regenerate the new environment and clean build in latest s2e.
 
 Tried create the quicksort project, and it has the same problem that s2e engine cannot do the state switching and report "loading state error" if completely booting OS and not use presaved OS snapshot:
 
