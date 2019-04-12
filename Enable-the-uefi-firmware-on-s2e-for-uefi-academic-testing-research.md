@@ -658,7 +658,7 @@ OK, below are the simple summary on how to run edk2 OVMF platform on s2e and do 
          jshi19@ub2-uefi-b01:~$ telnet 127.0.0.1 1234
 
 After a while, you should see the OVMF AtaBusDxe module begin to do the symbolic execution on s2e:
-
+![https://github.com/shijunjing/WikiDoc/blob/master/S2E/OvmfSymbolicExecution.jpg](https://github.com/shijunjing/WikiDoc/blob/master/S2E/OvmfSymbolicExecution.jpg)
 
 Check the s2e last run debug.txt to see state switch:
 
