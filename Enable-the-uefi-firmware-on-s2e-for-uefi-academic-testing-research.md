@@ -1,4 +1,4 @@
-### When you s2e sync or git pull s2e-env, you have to re-run below all build steps again (1 hour at least) to ensure everything is consistent, don't trust the s2e incremental build! Especial for the pip install --user . step
+### When you "s2e sync" or "git pull s2e-env", you have to re-run below all build steps again (1 hour at least) to ensure everything is consistent, don't trust the s2e incremental build! Especial for the pip install --user . step
 
 Useful info to understand S2E design: the https://github.com/S2E/docs/blob/master/src/DesignAndImplementation/KvmInterface.rst
 
@@ -560,4 +560,36 @@ Tried create the quicksort project, and it has the same problem that s2e engine 
         qemu-system-i386: Could not restore device state
         ./launch-s2e.sh: line 77: 23877 Aborted                 (core dumped) LD_PRELOAD=$LIBS2E $QEMU $DRIVE -k en-us $GRAPHICS -monitor null -m 256M -enable-kvm -serial file:serial.txt -net none -net nic,model=e1000
 
+* 20190412
 
+I figure out a work around which is to add the "globalstate" device in the s2e kvm_dev_save_snapshot blacklist as below. More discuss about this issue can be found in https://groups.google.com/forum/#!topic/s2e-dev/39s1tQwAd6c
+
+      diff --git a/migration/savevm.c b/migration/savevm.c
+      index dd8d6a7c8d..962c307ad3 100644
+      --- a/migration/savevm.c
+      +++ b/migration/savevm.c
+      @@ -798,7 +798,7 @@ void vmstate_unregister(DeviceState *dev, const VMStateDescription *vmsd,
+           }
+       }
+
+      -static const char *s_blacklist[] = {"cpu", "block", "ram", NULL};
+      +static const char *s_blacklist[] = {"cpu", "block", "ram", "globalstate", NULL};
+
+### Now, the s2e symbolic execution can works with complete Uefi and OS boot!
+
+OK, below are the simple summary on how to run edk2 OVMF platform on s2e and do the symbolic execution:
+1. Clone and build the s2e. See more detail steps above.
+2. Change the phys_dirty_size as below from 17MB to 128MB in ~/wksp_efi/s2e-env/edk2_env/source/s2e/libcpu/src/exec-ram.c function init_ram_size()
+
+        length += 17 * 1024 * 1024; --> length += 128 * 1024 * 1024;
+
+3. Add the "globalstate" device in the s2e kvm_dev_save_snapshot blacklist:
+
+        diff --git a/migration/savevm.c b/migration/savevm.c
+        @@ -798,7 +798,7 @@ void vmstate_unregister(DeviceState *dev, const VMStateDescription *vmsd,
+             }
+         }
+        -static const char *s_blacklist[] = {"cpu", "block", "ram", NULL};
+        +static const char *s_blacklist[] = {"cpu", "block", "ram", "globalstate", NULL};
+
+4. Rebuild s2e:
